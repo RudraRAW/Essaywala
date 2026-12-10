@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Essaywala — University Writing Centre Coach</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle ambient gradient backdrop -->
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <!-- Top header bar (compact, visible across steps) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <button type="button" id="brandBtn" class="brand-link" aria-label="Return to Essaywala landing page">
+        <span class="brand-mark" aria-hidden="true">E</span>
+        <span class="brand-text">Essaywala</span>
+      </button>
+      <div class="header-badges">
+        <span id="demoModeBadge" class="badge badge-demo hidden" aria-live="polite">
+          Demo Mode · Saved Sample
+        </span>
+        <span class="badge badge-centre">University Writing Centre</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-shell">
+    <!-- =========================================================
+         LANDING SECTION
+         ========================================================= -->
+    <section id="landingSection" class="landing-section" aria-labelledby="landingTitle">
+      <div class="landing-card">
+        <p class="eyebrow">Academic Writing Coach · Zero Rewriting</p>
+        <h1 id="landingTitle" class="landing-title">Essaywala</h1>
+        <p class="landing-tagline">
+          Sharpen your argument, structure, and voice—guided by questions, never rewritten for you.
+        </p>
+
+        <div class="landing-pillars" aria-label="How Essaywala works">
+          <div class="pillar">
+            <span class="pillar-num">01</span>
+            <span>5-Point Rubric Diagnosis</span>
+          </div>
+          <div class="pillar">
+            <span class="pillar-num">02</span>
+            <span>Self-Audited Reflection Pass</span>
+          </div>
+          <div class="pillar">
+            <span class="pillar-num">03</span>
+            <span>Your Own Revision &amp; Diff</span>
+          </div>
+        </div>
+
+        <button type="button" id="startWritingBtn" class="btn btn-primary btn-glow btn-lg">
+          Start Writing
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         WORKSPACE (5-STEP COACHING FLOW)
+         ========================================================= -->
+    <section id="workspaceSection" class="workspace hidden" aria-label="Essay coaching workspace">
+      <!-- Step Progress Indicator -->
+      <nav class="stepper" aria-label="Essay coaching steps">
+        <ol class="stepper-list">
+          <li class="stepper-item" data-step="1">
+            <button type="button" class="stepper-btn" data-step-target="1">
+              <span class="step-dot">1</span>
+              <span class="step-label">Write</span>
+            </button>
+          </li>
+          <li class="stepper-item" data-step="2">
+            <button type="button" class="stepper-btn" data-step-target="2">
+              <span class="step-dot">2</span>
+              <span class="step-label">Critique</span>
+            </button>
+          </li>
+          <li class="stepper-item" data-step="3">
+            <button type="button" class="stepper-btn" data-step-target="3">
+              <span class="step-dot">3</span>
+              <span class="step-label">Reflect</span>
+            </button>
+          </li>
+          <li class="stepper-item" data-step="4">
+            <button type="button" class="stepper-btn" data-step-target="4">
+              <span class="step-dot">4</span>
+              <span class="step-label">Revise</span>
+            </button>
+          </li>
+          <li class="stepper-item" data-step="5">
+            <button type="button" class="stepper-btn" data-step-target="5">
+              <span class="step-dot">5</span>
+              <span class="step-label">Compare</span>
+            </button>
+          </li>
+        </ol>
+      </nav>
+
+      <!-- =======================================================
+           STEP 1: WRITE
+           ======================================================= -->
+      <section id="step1" class="step-panel active" aria-labelledby="step1Title">
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <p class="step-kicker">Step 1 of 5 · Draft Input</p>
+              <h2 id="step1Title" class="panel-title">Paste Your Essay Paragraph</h2>
+            </div>
+            <label class="demo-toggle" for="demoModeToggle">
+              <input type="checkbox" id="demoModeToggle" />
+              <span>Demo Mode</span>
+            </label>
+          </div>
+
+          <!-- Gemini API Key Field (hidden/dimmed if Demo Mode is checked, still accessible) -->
+          <div id="apiKeyGroup" class="field-group">
+            <div class="label-row">
+              <label for="apiKeyInput" class="field-label">Gemini API Key</label>
+              <span class="privacy-note">Sent only to Gemini (<code>store: false</code>). Never saved or hardcoded.</span>
+            </div>
+            <div class="input-with-action">
+              <input
+                type="password"
+                id="apiKeyInput"
+                class="text-input"
+                placeholder="Paste your AIza... Gemini API key"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <button type="button" id="toggleKeyBtn" class="btn btn-ghost btn-sm" aria-pressed="false">
+                Show
+              </button>
+              <button type="button" id="clearKeyBtn" class="btn btn-ghost btn-sm">
+                Clear Key
+              </button>
+            </div>
+          </div>
+
+          <!-- Essay Draft Textarea -->
+          <div class="field-group">
+            <div class="label-row">
+              <label for="essayInput" class="field-label">Essay Paragraph</label>
+              <div class="editor-tools">
+                <button type="button" id="loadSampleBtn" class="btn btn-ghost btn-sm">
+                  Load Sample Paragraph
+                </button>
+                <span id="writeWordCount" class="word-count" aria-live="polite">0 words</span>
+              </div>
+            </div>
+            <textarea
+              id="essayInput"
+              class="essay-textarea"
+              rows="8"
+              placeholder="Paste one body or introduction paragraph here (roughly 60–250 words works best)..."
+            ></textarea>
+          </div>
+
+          <!-- Step 1 Error Box -->
+          <div id="step1Error" class="alert alert-error hidden" role="alert">
+            <p id="step1ErrorText" class="alert-text"></p>
+          </div>
+
+          <!-- One Primary Action -->
+          <div class="panel-actions">
+            <button type="button" id="getCritiqueBtn" class="btn btn-primary btn-glow btn-lg">
+              Get Critique
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           STEP 2: CRITIQUE
+           ======================================================= -->
+      <section id="step2" class="step-panel hidden" aria-labelledby="step2Title">
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <p class="step-kicker">Step 2 of 5 · Initial Rubric Diagnosis</p>
+              <h2 id="step2Title" class="panel-title">Rubric Critique</h2>
+            </div>
+            <div id="critiqueAvgBadge" class="score-pill hidden" aria-live="polite">
+              Avg: <strong id="critiqueAvgValue">—</strong> / 5
+            </div>
+          </div>
+
+          <!-- Retry / Status Message -->
+          <div id="step2Status" class="alert alert-info hidden" role="status" aria-live="polite">
+            <p id="step2StatusText" class="alert-text"></p>
+          </div>
+
+          <!-- Loading Skeletons -->
+          <div id="critiqueSkeleton" class="skeleton-stack hidden" aria-hidden="true">
+            <div class="skeleton-summary"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+          </div>
+
+          <!-- Error Box with Demo Mode Fallback -->
+          <div id="step2Error" class="alert alert-error hidden" role="alert">
+            <p id="step2ErrorText" class="alert-text"></p>
+            <div class="alert-actions">
+              <button type="button" id="retryCritiqueBtn" class="btn btn-ghost btn-sm">
+                Retry Critique
+              </button>
+              <button type="button" id="critiqueDemoFallbackBtn" class="btn btn-secondary btn-sm">
+                Use Demo Mode (Sample Result)
+              </button>
+            </div>
+          </div>
+
+          <!-- Rendered Critique Content -->
+          <div id="critiqueContent" class="hidden">
+            <p id="critiqueSummary" class="coaching-summary"></p>
+            <p class="expand-hint">Select any rubric card below (or press Enter) to inspect quoted excerpts and guiding questions.</p>
+            <div id="critiqueCards" class="rubric-list"></div>
+          </div>
+
+          <!-- One Primary Action -->
+          <div class="panel-actions">
+            <button type="button" id="runReflectBtn" class="btn btn-primary btn-glow btn-lg" disabled>
+              Run Reflection Check
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           STEP 3: REFLECT
+           ======================================================= -->
+      <section id="step3" class="step-panel hidden" aria-labelledby="step3Title">
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <p class="step-kicker">Step 3 of 5 · Coach Self-Audit</p>
+              <h2 id="step3Title" class="panel-title">Reflection &amp; Refined Feedback</h2>
+            </div>
+            <div id="reflectAvgBadge" class="score-pill hidden" aria-live="polite">
+              Refined Avg: <strong id="reflectAvgValue">—</strong> / 5
+            </div>
+          </div>
+
+          <!-- Retry / Status Message -->
+          <div id="step3Status" class="alert alert-info hidden" role="status" aria-live="polite">
+            <p id="step3StatusText" class="alert-text"></p>
+          </div>
+
+          <!-- Loading Skeletons -->
+          <div id="reflectSkeleton" class="skeleton-stack hidden" aria-hidden="true">
+            <div class="skeleton-summary"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+          </div>
+
+          <!-- Error Box (Preserves Step 2 Critique!) -->
+          <div id="step3Error" class="alert alert-error hidden" role="alert">
+            <p id="step3ErrorText" class="alert-text"></p>
+            <p class="alert-subnote">Your initial critique is safely preserved—you can retry reflection without starting over.</p>
+            <div class="alert-actions">
+              <button type="button" id="retryReflectBtn" class="btn btn-ghost btn-sm">
+                Retry Reflection Check
+              </button>
+              <button type="button" id="reflectDemoFallbackBtn" class="btn btn-secondary btn-sm">
+                Use Demo Mode (Sample Reflection)
+              </button>
+            </div>
+          </div>
+
+          <!-- Rendered Reflection Content -->
+          <div id="reflectContent" class="hidden">
+            <!-- Three Audit Pill Checks -->
+            <div class="audit-grid" aria-label="Reflection quality checks">
+              <div class="audit-card">
+                <span class="audit-label">Accuracy Check</span>
+                <p id="auditAccuracyNote" class="audit-note"></p>
+              </div>
+              <div class="audit-card">
+                <span class="audit-label">Tone Check</span>
+                <p id="auditToneNote" class="audit-note"></p>
+              </div>
+              <div class="audit-card">
+                <span class="audit-label">Zero-Rewriting Check</span>
+                <p id="auditRewriteNote" class="audit-note"></p>
+              </div>
+            </div>
+
+            <!-- What Changed Summary -->
+            <div class="changes-box">
+              <h3 class="subheading">What the reflection pass refined</h3>
+              <ul id="reflectChangesList" class="bullet-list"></ul>
+            </div>
+
+            <p id="reflectSummary" class="coaching-summary"></p>
+            <div id="reflectCards" class="rubric-list"></div>
+          </div>
+
+          <!-- One Primary Action -->
+          <div class="panel-actions">
+            <button type="button" id="startReviseBtn" class="btn btn-primary btn-glow btn-lg" disabled>
+              Start Revising
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           STEP 4: REVISE
+           ======================================================= -->
+      <section id="step4" class="step-panel hidden" aria-labelledby="step4Title">
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <p class="step-kicker">Step 4 of 5 · Student Revision</p>
+              <h2 id="step4Title" class="panel-title">Revise Your Paragraph</h2>
+            </div>
+            <span id="reviseWordCount" class="word-count" aria-live="polite">0 words</span>
+          </div>
+
+          <div class="revise-layout">
+            <!-- Coaching Reference Sidebar -->
+            <aside class="revise-guide" aria-label="Refined coaching questions">
+              <h3 class="subheading">Refined Coaching Notes</h3>
+              <p id="reviseGuideIntro" class="guide-intro"></p>
+              <div id="reviseChecklist" class="revise-checklist"></div>
+            </aside>
+
+            <!-- Student Editable Revision Area -->
+            <div class="revise-editor">
+              <div class="label-row">
+                <label for="revisedInput" class="field-label">Your Revised Draft</label>
+                <button type="button" id="resetDraftBtn" class="btn btn-ghost btn-sm">
+                  Reset to Original
+                </button>
+              </div>
+              <textarea
+                id="revisedInput"
+                class="essay-textarea essay-textarea-tall"
+                rows="11"
+                placeholder="Rewrite and strengthen your paragraph here using the guiding questions..."
+              ></textarea>
+              <p id="reviseDeltaNote" class="delta-note"></p>
+            </div>
+          </div>
+
+          <!-- Step 4 Validation Error -->
+          <div id="step4Error" class="alert alert-error hidden" role="alert">
+            <p id="step4ErrorText" class="alert-text"></p>
+          </div>
+
+          <!-- One Primary Action -->
+          <div class="panel-actions">
+            <button type="button" id="compareBtn" class="btn btn-primary btn-glow btn-lg">
+              Compare Drafts &amp; Feedback
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           STEP 5: COMPARE
+           ======================================================= -->
+      <section id="step5" class="step-panel hidden" aria-labelledby="step5Title">
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <p class="step-kicker">Step 5 of 5 · Progress Review</p>
+              <h2 id="step5Title" class="panel-title">Before &amp; After Comparison</h2>
+            </div>
+            <button type="button" id="backToReviseBtn" class="btn btn-ghost btn-sm">
+              Edit Revision
+            </button>
+          </div>
+
+          <!-- Part A: Original vs Revised Essay -->
+          <div class="compare-block">
+            <div class="compare-heading-row">
+              <h3 class="subheading">Original vs. Revised Paragraph</h3>
+              <span id="compareStatsBadge" class="word-count"></span>
+            </div>
+            <div class="compare-grid">
+              <article class="compare-card">
+                <div class="compare-card-head">
+                  <span class="compare-tag">Original Draft</span>
+                  <span id="compareOrigWords" class="muted-meta"></span>
+                </div>
+                <p id="compareOrigText" class="essay-preview"></p>
+              </article>
+
+              <article class="compare-card compare-card-accent">
+                <div class="compare-card-head">
+                  <span class="compare-tag compare-tag-red">Your Revision</span>
+                  <span id="compareRevWords" class="muted-meta"></span>
+                </div>
+                <p id="compareRevText" class="essay-preview"></p>
+              </article>
+            </div>
+
+            <!-- Word-level change highlight -->
+            <div class="diff-box">
+              <span class="diff-legend">
+                Highlighted Changes:
+                <span class="legend-chip legend-del">Removed</span>
+                <span class="legend-chip legend-ins">Added</span>
+              </span>
+              <p id="compareDiffText" class="diff-preview"></p>
+            </div>
+          </div>
+
+          <!-- Part B: Feedback Before vs After Reflection -->
+          <div class="compare-block">
+            <h3 class="subheading">Feedback Before vs. After Reflection</h3>
+            <div class="compare-grid">
+              <article class="compare-card">
+                <div class="compare-card-head">
+                  <span class="compare-tag">Before Reflection (Initial Critique)</span>
+                </div>
+                <p id="compareBeforeSummary" class="feedback-compare-summary"></p>
+                <div id="compareBeforeList" class="mini-rubric-list"></div>
+              </article>
+
+              <article class="compare-card compare-card-accent">
+                <div class="compare-card-head">
+                  <span class="compare-tag compare-tag-red">After Reflection (Refined Coach)</span>
+                </div>
+                <p id="compareAfterSummary" class="feedback-compare-summary"></p>
+                <div id="compareAfterList" class="mini-rubric-list"></div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Part C: Score My Revision (Old vs New Scores) -->
+          <div class="compare-block">
+            <div class="compare-heading-row">
+              <div>
+                <h3 class="subheading">Revision Score Check</h3>
+                <p class="compare-subcopy">Run the same Critique + Reflection audit on your revised paragraph to compare old vs. new rubric scores.</p>
+              </div>
+              <button type="button" id="scoreRevisionBtn" class="btn btn-secondary">
+                Score My Revision
+              </button>
+            </div>
+
+            <div id="revisionScoreStatus" class="alert alert-info hidden" role="status" aria-live="polite">
+              <p id="revisionScoreStatusText" class="alert-text"></p>
+            </div>
+
+            <div id="revisionScoreSkeleton" class="skeleton-stack hidden" aria-hidden="true">
+              <div class="skeleton-summary"></div>
+              <div class="skeleton-card"></div>
+              <div class="skeleton-card"></div>
+            </div>
+
+            <div id="revisionScoreError" class="alert alert-error hidden" role="alert">
+              <p id="revisionScoreErrorText" class="alert-text"></p>
+              <div class="alert-actions">
+                <button type="button" id="retryRevisionScoreBtn" class="btn btn-ghost btn-sm">
+                  Retry Scoring
+                </button>
+                <button type="button" id="revisionDemoFallbackBtn" class="btn btn-secondary btn-sm">
+                  Use Demo Mode (Sample Score)
+                </button>
+              </div>
+            </div>
+
+            <div id="revisionScoreContent" class="hidden">
+              <div class="score-compare-banner">
+                <div class="score-compare-stat">
+                  <span class="muted-meta">Original Avg</span>
+                  <strong id="oldAvgScore">— / 5</strong>
+                </div>
+                <span class="score-arrow" aria-hidden="true">→</span>
+                <div class="score-compare-stat">
+                  <span class="muted-meta">Revised Avg</span>
+                  <strong id="newAvgScore">— / 5</strong>
+                </div>
+                <span id="avgScoreDeltaBadge" class="score-delta-badge"></span>
+              </div>
+
+              <p id="revisionScoreSummary" class="coaching-summary"></p>
+              <div id="revisionScoreCards" class="rubric-list"></div>
+            </div>
+          </div>
+
+          <!-- One Primary Action -->
+          <div class="panel-actions">
+            <button type="button" id="startNewBtn" class="btn btn-primary btn-glow btn-lg">
+              Start New Essay
+            </button>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
